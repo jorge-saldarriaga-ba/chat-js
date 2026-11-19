@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Chat en Vivo — Club de Chicas Programadoras 💜</title>
+        <link rel="stylesheet" href="chat.css" />
+        <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+    </head>
+    <body>
+        <div class="chat-window">
+            <!-- Encabezado con Flexbox -->
+            <header class="chat-header">
+                <div class="header-info">
+                    <span>💜 Chat Club Chicas Programadoras</span>
+                    <small id="user-badge">Invitada</small>
+                </div>
+                <div class="header-actions">
+                    <span class="status">● En vivo</span>
+                    <button id="change-name-btn" title="Cambiar mi nombre">
+                        ✏️
+                    </button>
+                </div>
+            </header>
+
+            <!-- Historial de mensajes en tiempo real -->
+            <main class="chat-messages" id="messages">
+                <div class="system-msg">
+                    ✨ ¡Bienvenidas a la sala compartida! Todos los mensajes que
+                    envíen aquí los verán sus compañeras en tiempo real.
+                </div>
+            </main>
+
+            <!-- Barra inferior para escribir -->
+            <form class="chat-input-area" id="chat-form">
+                <input
+                    type="text"
+                    id="msg-input"
+                    placeholder="Escribe un mensaje para el club..."
+                    autocomplete="off"
+                    required
+                />
+                <button type="submit">Enviar</button>
+            </form>
+        </div>
+
+        <!-- Modal rápido para que cada chica ponga su nombre al entrar -->
+        <div class="name-modal" id="name-modal">
+            <div class="modal-card">
+                <h2>¡Hola Programadora! 👩‍💻</h2>
+                <p>
+                    Escribe tu nombre o apodo para que tus compañeras sepan
+                    quién envía los mensajes:
+                </p>
+                <form id="name-form">
+                    <input
+                        type="text"
+                        id="username-input"
+                        placeholder="Ej. Valentina, Sofía..."
+                        maxlength="20"
+                        required
+                    />
+                    <button type="submit">Entrar al Chat 🚀</button>
+                </form>
+            </div>
+        </div>
+
+        <script src="chat.js"></script>
+    </body>
+</html>
